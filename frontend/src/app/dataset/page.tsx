@@ -23,7 +23,7 @@ const DATA_DICTIONARY: [string, string][] = [
   ["storm_signal_days", "Days that month under a public storm warning signal"],
   ["pm25_ugm3", "Mean fine particulate air quality (µg/m³)"],
   ["wave_height_m", "Mean significant wave height (m)"],
-  ["arrivals", "Total tourist arrivals that month — the forecasting target"],
+  ["arrivals", "Total tourist arrivals that month (the forecasting target)"],
 ];
 
 const loadDataset = () => api.get<DatasetReport>("/dataset").then((r) => r.data);

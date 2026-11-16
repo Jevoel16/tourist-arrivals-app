@@ -100,7 +100,7 @@ export default function FeaturesPage() {
                   rows={report.vif_log.map((v, i) => ({ step: i + 1, ...v }))}
                   caption="Features dropped for multicollinearity, in order"
                   dense
-                  empty="No features needed removing — all VIFs were already below 5."
+                  empty="No features needed removing. All VIFs were already below 5."
                   columns={[
                     { key: "step", label: "#", align: "right" },
                     { key: "dropped", label: "Dropped feature", className: "font-mono text-xs text-warning" },

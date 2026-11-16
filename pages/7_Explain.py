@@ -63,12 +63,12 @@ if "explain_report" in st.session_state:
         st.caption("Mean |SHAP| across 20 test windows and all 12 lookback months")
         st.altair_chart(bar_chart(r["global_importance"], "mean |SHAP|").properties(height=300), width="stretch")
     with right, st.container(border=True):
-        st.subheader("One forecast — feature contributions")
+        st.subheader("One forecast: feature contributions")
         st.caption("SHAP for the first test window, summed over its 12 months")
         st.altair_chart(bar_chart(r["one_forecast"], "SHAP contribution", signed=True).properties(height=300), width="stretch")
 
     with st.container(border=True):
-        st.subheader(f"Dependence plot — {r['top_feature']}")
+        st.subheader(f"Dependence plot: {r['top_feature']}")
         st.caption("Each point is one test window: its latest value (scaled 0–1) against that value's SHAP contribution")
         dep = pd.DataFrame(r["dependence"])
         chart = (

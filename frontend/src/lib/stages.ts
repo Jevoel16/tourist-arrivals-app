@@ -1,4 +1,4 @@
-import { Brain, Database, Lightbulb, LineChart, ListTree, Sparkles, TrendingUp, Wrench, type LucideIcon } from "lucide-react";
+import { Brain, BrushCleaning, Database, Lightbulb, LineChart, ListTree, TrendingUp, Wrench, type LucideIcon } from "lucide-react";
 
 export type StageId = "dataset" | "clean" | "features" | "prepare" | "train" | "evaluate" | "explain" | "forecast";
 
@@ -37,7 +37,7 @@ export const STAGES: Stage[] = [
     name: "Clean",
     title: "Data Cleaning",
     path: "/clean",
-    icon: Sparkles,
+    icon: BrushCleaning,
     description: "Remove duplicate dates, impute missing values from the previous year and flag outliers with the IQR rule.",
     prev: "dataset",
     next: "features",

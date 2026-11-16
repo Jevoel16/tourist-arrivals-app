@@ -6,8 +6,8 @@ from ui import STAGES, is_done, reset_session, sidebar_progress
 st.set_page_config(page_title="Arrivals Lab", page_icon=":material/flight_land:", layout="wide")
 sidebar_progress()
 
-st.caption("LSTM FORECASTING PIPELINE")
-st.title("Philippine Tourist Arrivals — Forecasting Lab")
+st.caption("LSTM forecasting pipeline")
+st.title("Philippine Tourist Arrivals Forecasting Lab")
 st.markdown(
     "Work through the stages in order. Each one depends on the stage before it having run in this "
     "session, and re-running a stage clears the results of every stage after it."

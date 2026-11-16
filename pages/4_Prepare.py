@@ -13,7 +13,7 @@ LOOKBACK = 12  # one year of history feeding each prediction
 with st.container(border=True):
     train_ratio = st.slider("Train split ratio", min_value=0.60, max_value=0.95, value=0.80, step=0.05)
     st.caption(
-        f"{train_ratio:.0%} train / {1 - train_ratio:.0%} test, split chronologically — "
+        f"{train_ratio:.0%} train / {1 - train_ratio:.0%} test, split chronologically with "
         "no shuffling (Module 2 §7). Earliest rows train the model; the most recent rows test it."
     )
     run = st.button("Prepare data", type="primary", icon=":material/build:")

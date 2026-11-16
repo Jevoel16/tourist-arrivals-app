@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { RotateCcw, Sparkles, TableProperties, TrendingDown, TrendingUp } from "lucide-react";
+import { RotateCcw, TableProperties, TrendingDown, TrendingUp } from "lucide-react";
 import { StagePage } from "@/components/StagePage";
 import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
@@ -158,7 +158,7 @@ export default function ForecastPage() {
                     ? `${editedCount} cell${editedCount === 1 ? "" : "s"} edited (highlighted). `
                     : "Showing the original values. "}
                   {invalidCount > 0 && (
-                    <span className="font-medium text-danger">{invalidCount} empty or invalid — fill them in to forecast.</span>
+                    <span className="font-medium text-danger">{invalidCount} empty or invalid. Fill them in to forecast.</span>
                   )}
                 </p>
               </CardBody>
@@ -206,7 +206,7 @@ export default function ForecastPage() {
                 <Button
                   className="mt-6 w-full"
                   size="lg"
-                  icon={Sparkles}
+                  icon={TrendingUp}
                   loading={predicting}
                   disabled={invalidCount > 0}
                   onClick={predict}

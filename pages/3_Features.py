@@ -72,7 +72,7 @@ if "feature_report" in st.session_state:
     c3.metric("Selected", len(selected), border=True)
 
     with st.container(border=True):
-        st.markdown("**Selected features** — these become the LSTM inputs")
+        st.markdown("**Selected features:** these become the LSTM inputs")
         st.markdown(badges(selected))
 
     left, right = st.columns([3, 2])
@@ -92,6 +92,6 @@ if "feature_report" in st.session_state:
             vif.insert(0, "step", range(1, len(vif) + 1))
             show_table(vif, formats={"vif": "%.2f"})
         else:
-            st.info("No features needed removing — all VIFs were already below 5.", icon=":material/check_circle:")
+            st.info("No features needed removing. All VIFs were already below 5.", icon=":material/check_circle:")
 else:
     st.info('Click "Run Spearman + VIF" to select features from the cleaned dataset.', icon=":material/info:")

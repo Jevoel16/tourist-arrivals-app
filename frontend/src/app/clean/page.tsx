@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, Copy, RotateCcw, Sparkles, SquarePen } from "lucide-react";
+import { AlertTriangle, Copy, RotateCcw, SquarePen } from "lucide-react";
 import { StagePage } from "@/components/StagePage";
 import { Alert } from "@/components/ui/Alert";
 import { Badge } from "@/components/ui/Badge";
