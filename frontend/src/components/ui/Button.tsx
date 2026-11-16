@@ -11,7 +11,7 @@ const base =
   "inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition-all duration-200 select-none disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-primary text-primary-foreground shadow-glow hover:bg-primary-hover hover:-translate-y-0.5 active:translate-y-0",
+  primary: "bg-primary text-primary-foreground shadow-raised hover:bg-primary-hover hover:-translate-y-0.5 active:translate-y-0",
   secondary: "border border-border bg-surface text-foreground shadow-sm hover:border-border-strong hover:bg-surface-muted",
   ghost: "text-muted-foreground hover:bg-surface-muted hover:text-foreground",
   danger: "bg-red-600 text-white shadow-sm hover:bg-red-700",

@@ -77,7 +77,7 @@ function StageTile({ stage, state, updatedAt }: { stage: Stage; state: TileState
         className={cn(
           "grid size-12 shrink-0 place-items-center rounded-2xl border transition-colors lg:size-14",
           state === "done" && "border-primary/30 bg-primary/10 text-primary",
-          state === "next" && "border-primary bg-primary text-primary-foreground shadow-glow",
+          state === "next" && "border-primary bg-primary text-primary-foreground shadow-raised",
           state === "ready" && "border-border bg-surface-muted text-foreground",
           (state === "locked" || state === "checking") && "border-border bg-surface-muted text-muted-foreground",
         )}
@@ -114,7 +114,7 @@ function StageTile({ stage, state, updatedAt }: { stage: Stage; state: TileState
     "relative z-10 flex w-full items-center gap-4 rounded-card border bg-surface p-4 text-left transition-all duration-300",
     "lg:aspect-square lg:flex-col lg:justify-center lg:gap-3 lg:p-5 lg:text-center",
     state === "done" && "border-primary/40",
-    state === "next" && "border-primary shadow-glow",
+    state === "next" && "border-primary shadow-raised",
     state === "ready" && "border-border",
     (state === "locked" || state === "checking") && "border-dashed border-border bg-surface-muted",
   );
@@ -161,7 +161,7 @@ export default function Home() {
   return (
     <div className="mx-auto w-full max-w-5xl px-4 pb-16 pt-10 sm:px-6 lg:pt-14">
       <section className="animate-in fade-in slide-in-from-bottom-4 text-center duration-500">
-        <p className="text-xs font-semibold uppercase tracking-widest text-primary">LSTM forecasting pipeline</p>
+        <p className="text-sm font-semibold text-primary">LSTM forecasting pipeline</p>
         <h1 className="mx-auto mt-3 max-w-3xl text-balance text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
           Tourist Arrivals in the Philippines <span className="text-primary">Forecasting Lab</span>
         </h1>

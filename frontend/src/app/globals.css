@@ -32,7 +32,7 @@
   --chart-axis: #64748b;
 
   --radius: 0.875rem;
-  --shadow-glow: 0 0 0 1px rgb(5 150 105 / 0.15), 0 8px 24px -8px rgb(5 150 105 / 0.35);
+  --shadow-raised: 0 1px 1px rgb(15 23 42 / 0.06), 0 2px 4px -1px rgb(15 23 42 / 0.08), 0 8px 16px -8px rgb(15 23 42 / 0.16);
 }
 
 [data-theme="dark"] {
@@ -60,7 +60,7 @@
   --chart-grid: #243044;
   --chart-axis: #94a3b8;
 
-  --shadow-glow: 0 0 0 1px rgb(16 185 129 / 0.25), 0 8px 28px -8px rgb(16 185 129 / 0.45);
+  --shadow-raised: 0 1px 1px rgb(0 0 0 / 0.3), 0 2px 4px -1px rgb(0 0 0 / 0.3), 0 8px 16px -8px rgb(0 0 0 / 0.5);
 }
 
 @theme inline {
@@ -83,7 +83,7 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --radius-card: var(--radius);
-  --shadow-glow: var(--shadow-glow);
+  --shadow-raised: var(--shadow-raised);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
@@ -99,6 +99,16 @@
     /* Faint dot grid gives the "lab bench" feel without competing with content */
     background-image: radial-gradient(var(--border) 1px, transparent 1px);
     background-size: 22px 22px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   :focus-visible {
@@ -170,7 +180,6 @@
   font-size: 0.75rem;
   line-height: 1.6;
   color: var(--muted-foreground);
-  text-wrap: pretty;
 }
 
 .site-footer a {

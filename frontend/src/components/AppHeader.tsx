@@ -22,7 +22,7 @@ export function AppHeader() {
     <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-4 py-2 sm:h-16 sm:flex-nowrap sm:gap-3 sm:px-6 sm:py-0 lg:px-8">
         <Link href="/" className="group flex shrink-0 items-center gap-2 rounded-lg" aria-label="Pipeline overview">
-          <span className="grid size-9 place-items-center rounded-xl bg-primary text-primary-foreground shadow-glow transition-transform group-hover:-rotate-6">
+          <span className="grid size-9 place-items-center rounded-xl bg-primary text-primary-foreground shadow-raised">
             {current ? <Home className="size-4" aria-hidden /> : <PlaneLanding className="size-4" aria-hidden />}
           </span>
           <span className="hidden font-semibold tracking-tight text-foreground lg:inline">Arrivals Lab</span>
@@ -32,7 +32,7 @@ export function AppHeader() {
           aria-label="Pipeline stages"
           className="order-last flex min-w-0 basis-full justify-center sm:order-none sm:flex-1 sm:basis-auto"
         >
-          <ol className="flex items-center gap-0.5 sm:gap-1.5">
+          <ol className="flex items-center sm:gap-1.5">
             {STAGES.map((stage, i) => {
               const done = Boolean(status[stage.id]);
               const active = current?.id === stage.id;
@@ -59,7 +59,7 @@ export function AppHeader() {
                 </span>
               );
               return (
-                <li key={stage.id} className="flex items-center gap-0.5 sm:gap-1.5">
+                <li key={stage.id} className="flex items-center sm:gap-1.5">
                   {i > 0 && (
                     <span aria-hidden className={cn("hidden h-0.5 w-3 rounded-full sm:block md:w-5", done ? "bg-primary" : "bg-border")} />
                   )}
@@ -69,12 +69,17 @@ export function AppHeader() {
                       aria-label={label}
                       title={label}
                       aria-current={active ? "step" : undefined}
-                      className="rounded-full"
+                      className="grid h-11 w-10 place-items-center rounded-full sm:size-auto"
                     >
                       {dot}
                     </Link>
                   ) : (
-                    <span role="img" aria-label={label} title={label} className="cursor-not-allowed">
+                    <span
+                      role="img"
+                      aria-label={label}
+                      title={label}
+                      className="grid h-11 w-10 cursor-not-allowed place-items-center sm:size-auto"
+                    >
                       {dot}
                     </span>
                   )}

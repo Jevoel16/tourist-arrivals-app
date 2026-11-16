@@ -166,7 +166,7 @@ export default function ForecastPage() {
 
             <div className="space-y-4 lg:sticky lg:top-24">
               <Card className="p-6">
-                <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                <p className="text-sm font-medium text-muted-foreground">
                   Forecast{report.reference_month ? ` for ${report.reference_month}` : " for next month"}
                 </p>
                 <div className="mt-3 min-h-[4.5rem]" aria-live="polite">
