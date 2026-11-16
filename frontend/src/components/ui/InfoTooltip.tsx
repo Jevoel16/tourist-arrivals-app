@@ -16,11 +16,7 @@ export function InfoTooltip({ label, children, align = "center" }: InfoTooltipPr
   const [open, setOpen] = useState(false);
 
   return (
-    <span
-      className="relative inline-flex"
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
-    >
+    <span className="relative inline-flex" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
       <button
         type="button"
         aria-label={label}

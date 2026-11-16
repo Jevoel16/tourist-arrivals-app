@@ -107,7 +107,12 @@ export default function EvaluatePage() {
             </CardBody>
           </Card>
 
-          <ChartCard title="Error comparison" description="MAE and RMSE in tourist arrivals (lower is better)" icon={BarChart3} height="h-80">
+          <ChartCard
+            title="Error comparison"
+            description="MAE and RMSE in tourist arrivals (lower is better)"
+            icon={BarChart3}
+            height="h-80"
+          >
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={rows} margin={{ top: 8, right: 16, bottom: 8, left: 12 }} barCategoryGap="25%">
                 <CartesianGrid strokeDasharray="3 3" stroke={chartColors.grid} vertical={false} />

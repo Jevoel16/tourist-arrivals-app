@@ -37,9 +37,7 @@ export default function ForecastPage() {
 
   const valueAt = (r: number, c: number) => edits[cellKey(r, c)] ?? tidy(report!.default_data[r][c]);
   const editedCount = Object.keys(edits).length;
-  const invalidCount = report
-    ? report.default_data.reduce((n, row, r) => n + row.filter((_, c) => !isValid(valueAt(r, c))).length, 0)
-    : 0;
+  const invalidCount = report ? report.default_data.reduce((n, row, r) => n + row.filter((_, c) => !isValid(valueAt(r, c))).length, 0) : 0;
 
   const setCell = (r: number, c: number, value: string) => {
     if (!report) return;
@@ -101,11 +99,18 @@ export default function ForecastPage() {
                     <caption className="sr-only">Editable feature values for the lookback window</caption>
                     <thead className="sticky top-0 z-20 bg-surface-muted/95 backdrop-blur">
                       <tr>
-                        <th scope="col" className="sticky left-0 z-30 bg-surface-muted px-3 py-2 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                        <th
+                          scope="col"
+                          className="sticky left-0 z-30 bg-surface-muted px-3 py-2 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+                        >
                           Month
                         </th>
                         {report.columns.map((col) => (
-                          <th key={col} scope="col" className="whitespace-nowrap px-2 py-2 text-left font-mono text-xs font-semibold text-muted-foreground">
+                          <th
+                            key={col}
+                            scope="col"
+                            className="whitespace-nowrap px-2 py-2 text-left font-mono text-xs font-semibold text-muted-foreground"
+                          >
                             {col}
                           </th>
                         ))}
@@ -114,7 +119,10 @@ export default function ForecastPage() {
                     <tbody className="divide-y divide-border">
                       {report.default_data.map((row, r) => (
                         <tr key={r}>
-                          <th scope="row" className="sticky left-0 z-10 whitespace-nowrap bg-surface px-3 py-1.5 text-left font-mono text-xs font-medium text-muted-foreground">
+                          <th
+                            scope="row"
+                            className="sticky left-0 z-10 whitespace-nowrap bg-surface px-3 py-1.5 text-left font-mono text-xs font-medium text-muted-foreground"
+                          >
                             {rowLabel(r)}
                           </th>
                           {row.map((_, c) => {
@@ -146,8 +154,12 @@ export default function ForecastPage() {
                   </table>
                 </div>
                 <p className="mt-3 text-xs text-muted-foreground">
-                  {editedCount > 0 ? `${editedCount} cell${editedCount === 1 ? "" : "s"} edited (highlighted). ` : "Showing the original values. "}
-                  {invalidCount > 0 && <span className="font-medium text-danger">{invalidCount} empty or invalid — fill them in to forecast.</span>}
+                  {editedCount > 0
+                    ? `${editedCount} cell${editedCount === 1 ? "" : "s"} edited (highlighted). `
+                    : "Showing the original values. "}
+                  {invalidCount > 0 && (
+                    <span className="font-medium text-danger">{invalidCount} empty or invalid — fill them in to forecast.</span>
+                  )}
                 </p>
               </CardBody>
             </Card>
@@ -161,7 +173,9 @@ export default function ForecastPage() {
                   {prediction ? (
                     <div className="animate-in fade-in zoom-in-95 duration-300">
                       <p className="text-4xl font-bold tabular-nums tracking-tight text-foreground">{formatInt(prediction.value)}</p>
-                      <p className="mt-1 text-sm text-muted-foreground">predicted tourist arrivals{prediction.edited ? " (with your edits)" : ""}</p>
+                      <p className="mt-1 text-sm text-muted-foreground">
+                        predicted tourist arrivals{prediction.edited ? " (with your edits)" : ""}
+                      </p>
                     </div>
                   ) : (
                     <p className="text-sm text-muted-foreground">Run a forecast to see the predicted arrivals.</p>
@@ -187,15 +201,22 @@ export default function ForecastPage() {
                   </dl>
                 )}
 
-                <Button className="mt-6 w-full" size="lg" icon={Sparkles} loading={predicting} disabled={invalidCount > 0} onClick={predict}>
+                <Button
+                  className="mt-6 w-full"
+                  size="lg"
+                  icon={Sparkles}
+                  loading={predicting}
+                  disabled={invalidCount > 0}
+                  onClick={predict}
+                >
                   {predicting ? "Forecasting…" : "Forecast next month"}
                 </Button>
               </Card>
 
               {predictError && <Alert tone="error">{predictError}</Alert>}
               <Alert tone="info">
-                The default window is the last one in the training set, so its recorded actual is known. Edited inputs are scaled with the same
-                training scaler before prediction.
+                The default window is the last one in the training set, so its recorded actual is known. Edited inputs are scaled with the
+                same training scaler before prediction.
               </Alert>
             </div>
           </div>

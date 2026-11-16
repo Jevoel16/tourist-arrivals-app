@@ -11,7 +11,17 @@ const tones: Record<Tone, string> = {
   danger: "border-danger/30 bg-danger/10 text-danger",
 };
 
-export function Badge({ tone = "neutral", mono, children, className }: { tone?: Tone; mono?: boolean; children: ReactNode; className?: string }) {
+export function Badge({
+  tone = "neutral",
+  mono,
+  children,
+  className,
+}: {
+  tone?: Tone;
+  mono?: boolean;
+  children: ReactNode;
+  className?: string;
+}) {
   return (
     <span
       className={cn(

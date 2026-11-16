@@ -52,13 +52,19 @@ export default function RootLayout({
             <footer className="border-t border-border py-5 text-center text-xs text-muted-foreground">
               <p>
                 Based on Tourist Arrivals Forecasting Lab by{" "}
-                <a href="https://github.com/Jevoel16" className="font-medium text-foreground underline-offset-4 hover:underline" target="_blank" rel="noreferrer">
+                <a
+                  href="https://github.com/Jevoel16"
+                  className="font-medium text-foreground underline-offset-4 hover:underline"
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   Sprucetrap
                 </a>
                 <span className="mx-2" aria-hidden>
                   ·
                 </span>
-                Press <kbd className="rounded border border-border bg-surface px-1.5 py-0.5 font-mono text-[10px]">Esc</kbd> on a stage to return to the overview
+                Press <kbd className="rounded border border-border bg-surface px-1.5 py-0.5 font-mono text-[10px]">Esc</kbd> on a stage to
+                return to the overview
               </p>
             </footer>
           </PipelineStatusProvider>

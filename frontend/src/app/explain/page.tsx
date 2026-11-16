@@ -1,7 +1,19 @@
 "use client";
 
 import { Crosshair, Globe2, ScatterChart as ScatterIcon } from "lucide-react";
-import { Bar, BarChart, CartesianGrid, Cell, ReferenceLine, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis } from "recharts";
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Cell,
+  ReferenceLine,
+  ResponsiveContainer,
+  Scatter,
+  ScatterChart,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
 import { ChartCard } from "@/components/charts/ChartCard";
 import { axisLabel, axisProps, chartColors, tooltipProps } from "@/components/charts/chartTheme";
 import { StagePage } from "@/components/StagePage";
@@ -38,17 +50,16 @@ function interpret(report: ExplainReport) {
 
   const up = [...local].filter((d) => d.value > 0).sort((a, b) => b.value - a.value)[0];
   const down = [...local].filter((d) => d.value < 0).sort((a, b) => a.value - b.value)[0];
-  const localText = [
-    up && `${up.name} pushed this forecast up the most`,
-    down && `${down.name} pulled it down the most`,
-  ]
+  const localText = [up && `${up.name} pushed this forecast up the most`, down && `${down.name} pulled it down the most`]
     .filter(Boolean)
     .join(", while ");
 
-  const trend = slope(dependence.map((d) => d.x), dependence.map((d) => d.y));
-  const depText = dependence.length > 1
-    ? `As ${report.top_feature} rises, the model tends to ${trend > 0 ? "raise" : "lower"} its forecast.`
-    : "";
+  const trend = slope(
+    dependence.map((d) => d.x),
+    dependence.map((d) => d.y),
+  );
+  const depText =
+    dependence.length > 1 ? `As ${report.top_feature} rises, the model tends to ${trend > 0 ? "raise" : "lower"} its forecast.` : "";
 
   return { global, local, dependence, globalText, localText: localText ? `${localText}.` : "", depText };
 }
@@ -89,8 +100,8 @@ export default function ExplainPage() {
               height="h-80"
               action={
                 <InfoTooltip label="How to read global importance" align="end">
-                  Mean absolute SHAP value per feature across 20 test windows and all 12 lookback months. Longer bars mean the model&apos;s output
-                  moved more with that feature. {CAUSATION_NOTE}
+                  Mean absolute SHAP value per feature across 20 test windows and all 12 lookback months. Longer bars mean the model&apos;s
+                  output moved more with that feature. {CAUSATION_NOTE}
                 </InfoTooltip>
               }
             >
@@ -112,8 +123,8 @@ export default function ExplainPage() {
               height="h-80"
               action={
                 <InfoTooltip label="How to read the local explanation" align="end">
-                  SHAP contributions for the first test window, summed over its 12 months. Red bars pushed this prediction above the model&apos;s
-                  average output; blue bars pulled it below. {CAUSATION_NOTE}
+                  SHAP contributions for the first test window, summed over its 12 months. Red bars pushed this prediction above the
+                  model&apos;s average output; blue bars pulled it below. {CAUSATION_NOTE}
                 </InfoTooltip>
               }
             >
@@ -141,16 +152,31 @@ export default function ExplainPage() {
             height="h-80"
             action={
               <InfoTooltip label="How to read the dependence plot" align="end">
-                Each point is one test window: its latest {report.top_feature} value against that value&apos;s SHAP contribution. A rising cloud means
-                higher values push forecasts up. {CAUSATION_NOTE}
+                Each point is one test window: its latest {report.top_feature} value against that value&apos;s SHAP contribution. A rising
+                cloud means higher values push forecasts up. {CAUSATION_NOTE}
               </InfoTooltip>
             }
           >
             <ResponsiveContainer width="100%" height="100%">
               <ScatterChart margin={{ top: 8, right: 20, bottom: 20, left: 12 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke={chartColors.grid} />
-                <XAxis type="number" dataKey="x" name={report.top_feature} {...axisProps} domain={["auto", "auto"]} label={axisLabel(`${report.top_feature} (scaled 0–1)`, "x")} />
-                <YAxis type="number" dataKey="y" name="SHAP" {...axisProps} width={64} tickFormatter={sigTick} label={axisLabel("SHAP", "y")} />
+                <XAxis
+                  type="number"
+                  dataKey="x"
+                  name={report.top_feature}
+                  {...axisProps}
+                  domain={["auto", "auto"]}
+                  label={axisLabel(`${report.top_feature} (scaled 0–1)`, "x")}
+                />
+                <YAxis
+                  type="number"
+                  dataKey="y"
+                  name="SHAP"
+                  {...axisProps}
+                  width={64}
+                  tickFormatter={sigTick}
+                  label={axisLabel("SHAP", "y")}
+                />
                 <ReferenceLine y={0} stroke={chartColors.axis} strokeDasharray="4 4" />
                 <Tooltip {...tooltipProps} formatter={(v) => Number(v).toFixed(4)} />
                 <Scatter data={view.dependence} fill={chartColors.series3} />

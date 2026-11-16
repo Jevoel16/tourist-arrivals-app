@@ -43,7 +43,9 @@ function Connector({ index, lit }: { index: number; lit: boolean }) {
       aria-hidden
       className={cn(
         "absolute z-0 hidden items-center justify-center transition-colors duration-500 lg:flex",
-        direction === "down" ? "left-1/2 top-1/2 h-[calc(100%+2.5rem)] w-[3px] -translate-x-1/2" : "top-1/2 h-[3px] w-[calc(100%+2.5rem)] -translate-y-1/2",
+        direction === "down"
+          ? "left-1/2 top-1/2 h-[calc(100%+2.5rem)] w-[3px] -translate-x-1/2"
+          : "top-1/2 h-[3px] w-[calc(100%+2.5rem)] -translate-y-1/2",
         direction === "right" && "left-1/2",
         direction === "left" && "right-1/2",
         lit ? "bg-primary" : "bg-border",
@@ -99,7 +101,12 @@ function StageTile({ stage, state, updatedAt }: { stage: Stage; state: TileState
           {caption}
         </span>
       </span>
-      {interactive && <ArrowRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 lg:hidden" aria-hidden />}
+      {interactive && (
+        <ArrowRight
+          className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 lg:hidden"
+          aria-hidden
+        />
+      )}
     </>
   );
 
@@ -159,8 +166,8 @@ export default function Home() {
           Tourist Arrivals in the Philippines <span className="text-primary">Forecasting Lab</span>
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-pretty text-base text-muted-foreground sm:text-lg">
-          Follow the connected path from raw data to a trained, explained model. Each stage unlocks the next, and re-running an earlier stage
-          clears everything downstream.
+          Follow the connected path from raw data to a trained, explained model. Each stage unlocks the next, and re-running an earlier
+          stage clears everything downstream.
         </p>
 
         <div className="mx-auto mt-8 flex max-w-md flex-col items-center gap-4">
@@ -179,7 +186,10 @@ export default function Home() {
               aria-valuenow={doneCount}
               aria-label="Stages complete"
             >
-              <div className="h-full rounded-full bg-primary transition-[width] duration-700" style={{ width: `${(doneCount / STAGES.length) * 100}%` }} />
+              <div
+                className="h-full rounded-full bg-primary transition-[width] duration-700"
+                style={{ width: `${(doneCount / STAGES.length) * 100}%` }}
+              />
             </div>
           </div>
           {!loading && online && (
@@ -212,7 +222,10 @@ export default function Home() {
             <Connector index={i} lit={Boolean(status[stage.id])} />
             {/* Mobile timeline line between stacked tiles */}
             {i < STAGES.length - 1 && (
-              <span aria-hidden className={cn("absolute left-10 top-full z-0 h-3 w-0.5 lg:hidden", status[stage.id] ? "bg-primary" : "bg-border")} />
+              <span
+                aria-hidden
+                className={cn("absolute left-10 top-full z-0 h-3 w-0.5 lg:hidden", status[stage.id] ? "bg-primary" : "bg-border")}
+              />
             )}
             <StageTile stage={stage} state={tileState(stage, status, nextStage?.id, loading)} updatedAt={details[stage.id]?.updated_at} />
           </li>

@@ -63,9 +63,7 @@ export function PipelineStatusProvider({ children }: { children: ReactNode }) {
     status[stage.id] = Boolean(details[stage.id]?.done) && (stage.prev === null || Boolean(status[stage.prev]));
   }
 
-  return (
-    <PipelineStatusContext.Provider value={{ status, details, online, loading, refresh }}>{children}</PipelineStatusContext.Provider>
-  );
+  return <PipelineStatusContext.Provider value={{ status, details, online, loading, refresh }}>{children}</PipelineStatusContext.Provider>;
 }
 
 export function usePipelineStatus(): PipelineStatusValue {

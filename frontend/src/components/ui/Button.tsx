@@ -43,7 +43,17 @@ export interface ButtonProps extends CommonProps, Omit<ButtonHTMLAttributes<HTML
   loading?: boolean;
 }
 
-export function Button({ variant, size = "md", icon: Icon, loading, children, className, disabled, type = "button", ...rest }: ButtonProps) {
+export function Button({
+  variant,
+  size = "md",
+  icon: Icon,
+  loading,
+  children,
+  className,
+  disabled,
+  type = "button",
+  ...rest
+}: ButtonProps) {
   return (
     <button
       type={type}

@@ -1,24 +1,6 @@
-import {
-  Brain,
-  Database,
-  Lightbulb,
-  LineChart,
-  ListTree,
-  Sparkles,
-  TrendingUp,
-  Wrench,
-  type LucideIcon,
-} from "lucide-react";
+import { Brain, Database, Lightbulb, LineChart, ListTree, Sparkles, TrendingUp, Wrench, type LucideIcon } from "lucide-react";
 
-export type StageId =
-  | "dataset"
-  | "clean"
-  | "features"
-  | "prepare"
-  | "train"
-  | "evaluate"
-  | "explain"
-  | "forecast";
+export type StageId = "dataset" | "clean" | "features" | "prepare" | "train" | "evaluate" | "explain" | "forecast";
 
 export type PipelineStatus = Partial<Record<StageId, boolean>>;
 

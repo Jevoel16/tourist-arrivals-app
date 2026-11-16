@@ -138,7 +138,12 @@ export default function PreparePage() {
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <StatCard label="Lookback window" value={`${report.lookback} months`} hint="History the LSTM sees per prediction" icon={History} />
+            <StatCard
+              label="Lookback window"
+              value={`${report.lookback} months`}
+              hint="History the LSTM sees per prediction"
+              icon={History}
+            />
             <StatCard
               label="Split ratio"
               value={`${Math.round(report.train_ratio * 100)} / ${Math.round((1 - report.train_ratio) * 100)}`}

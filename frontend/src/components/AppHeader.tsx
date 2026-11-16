@@ -46,7 +46,13 @@ export function AppHeader() {
                     active && "ring-2 ring-primary ring-offset-2 ring-offset-background",
                   )}
                 >
-                  {done ? <Check className="size-3 sm:size-3.5" strokeWidth={3} aria-hidden /> : !unlocked ? <Lock className="size-3" aria-hidden /> : stage.step}
+                  {done ? (
+                    <Check className="size-3 sm:size-3.5" strokeWidth={3} aria-hidden />
+                  ) : !unlocked ? (
+                    <Lock className="size-3" aria-hidden />
+                  ) : (
+                    stage.step
+                  )}
                 </span>
               );
               return (
@@ -55,7 +61,13 @@ export function AppHeader() {
                     <span aria-hidden className={cn("hidden h-0.5 w-3 rounded-full sm:block md:w-5", done ? "bg-primary" : "bg-border")} />
                   )}
                   {unlocked && !loading ? (
-                    <Link href={stage.path} aria-label={label} title={label} aria-current={active ? "step" : undefined} className="rounded-full">
+                    <Link
+                      href={stage.path}
+                      aria-label={label}
+                      title={label}
+                      aria-current={active ? "step" : undefined}
+                      className="rounded-full"
+                    >
                       {dot}
                     </Link>
                   ) : (
@@ -71,7 +83,10 @@ export function AppHeader() {
 
         <div className="flex shrink-0 items-center gap-2">
           {!online && (
-            <span className="hidden items-center gap-1.5 rounded-full border border-danger/30 bg-danger/10 px-2.5 py-1 text-xs font-medium text-danger sm:inline-flex" role="status">
+            <span
+              className="hidden items-center gap-1.5 rounded-full border border-danger/30 bg-danger/10 px-2.5 py-1 text-xs font-medium text-danger sm:inline-flex"
+              role="status"
+            >
               <WifiOff className="size-3.5" aria-hidden /> API offline
             </span>
           )}

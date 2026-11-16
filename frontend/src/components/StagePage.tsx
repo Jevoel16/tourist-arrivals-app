@@ -99,7 +99,8 @@ export function StagePage({
           <div>
             <h2 className="font-semibold text-foreground">This stage is locked</h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Complete <strong className="text-foreground">{prev.name}</strong> first. Stages run in order so every model uses up-to-date data.
+              Complete <strong className="text-foreground">{prev.name}</strong> first. Stages run in order so every model uses up-to-date
+              data.
             </p>
           </div>
           <ButtonLink href={prev.path} variant="secondary" icon={prev.icon}>
@@ -118,7 +119,10 @@ export function StagePage({
       )}
 
       {phase === "loading" && (
-        <Card className="animate-in fade-in mx-auto flex max-w-xl flex-col items-center gap-3 p-10 text-center duration-300" aria-live="polite">
+        <Card
+          className="animate-in fade-in mx-auto flex max-w-xl flex-col items-center gap-3 p-10 text-center duration-300"
+          aria-live="polite"
+        >
           <Spinner size="lg" className="text-primary" label={loadingLabel} />
           <p className="font-medium text-foreground">{loadingLabel}</p>
           {loadingHint && <p className="text-sm text-muted-foreground">{loadingHint}</p>}

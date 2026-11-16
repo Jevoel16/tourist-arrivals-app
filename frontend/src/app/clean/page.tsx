@@ -42,11 +42,7 @@ export default function CleanPage() {
       {report && (
         <div className="grid items-start gap-6 xl:grid-cols-3">
           <Card>
-            <CardHeader
-              title="Duplicates"
-              description={`${report.dup_display.length} rows share a date`}
-              icon={Copy}
-            />
+            <CardHeader title="Duplicates" description={`${report.dup_display.length} rows share a date`} icon={Copy} />
             <CardBody className="space-y-4">
               <DataTable
                 rows={report.dup_display}
@@ -64,11 +60,7 @@ export default function CleanPage() {
           </Card>
 
           <Card>
-            <CardHeader
-              title="Imputed values"
-              description={`${report.missing_df.length} values filled in`}
-              icon={SquarePen}
-            />
+            <CardHeader title="Imputed values" description={`${report.missing_df.length} values filled in`} icon={SquarePen} />
             <CardBody className="space-y-4">
               <DataTable
                 rows={report.missing_df}
@@ -82,11 +74,7 @@ export default function CleanPage() {
           </Card>
 
           <Card>
-            <CardHeader
-              title="Flagged outliers"
-              description={`${report.flagged.length} months outside 1.5 × IQR`}
-              icon={AlertTriangle}
-            />
+            <CardHeader title="Flagged outliers" description={`${report.flagged.length} months outside 1.5 × IQR`} icon={AlertTriangle} />
             <CardBody className="space-y-4">
               <DataTable
                 rows={report.flagged}

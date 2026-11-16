@@ -21,7 +21,15 @@ export const axisProps = {
 export const axisLabel = (value: string, axis: "x" | "y") =>
   axis === "x"
     ? { value, position: "insideBottom" as const, offset: -12, fill: chartColors.axis, fontSize: 12 }
-    : { value, angle: -90, position: "insideLeft" as const, offset: 4, fill: chartColors.axis, fontSize: 12, style: { textAnchor: "middle" as const } };
+    : {
+        value,
+        angle: -90,
+        position: "insideLeft" as const,
+        offset: 4,
+        fill: chartColors.axis,
+        fontSize: 12,
+        style: { textAnchor: "middle" as const },
+      };
 
 export const tooltipProps = {
   contentStyle: {

@@ -43,7 +43,8 @@ export function DataTable<R extends object>({
   }
 
   const cols: Column<R>[] =
-    columns ?? (Object.keys(rows[0]) as (keyof R & string)[]).map((key) => ({ key, align: typeof rows[0][key] === "number" ? "right" : "left" }));
+    columns ??
+    (Object.keys(rows[0]) as (keyof R & string)[]).map((key) => ({ key, align: typeof rows[0][key] === "number" ? "right" : "left" }));
   const pad = dense ? "px-3 py-2" : "px-4 py-3";
 
   return (
@@ -73,12 +74,7 @@ export function DataTable<R extends object>({
               {cols.map((c) => (
                 <td
                   key={c.key}
-                  className={cn(
-                    pad,
-                    "whitespace-nowrap text-foreground/90",
-                    c.align === "right" && "text-right tabular-nums",
-                    c.className,
-                  )}
+                  className={cn(pad, "whitespace-nowrap text-foreground/90", c.align === "right" && "text-right tabular-nums", c.className)}
                 >
                   {c.render ? c.render(row[c.key], row) : formatCell(row[c.key])}
                 </td>

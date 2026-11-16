@@ -54,7 +54,10 @@ export function Modal({ open, onClose, title, description, children }: ModalProp
   if (!open) return null;
 
   return (
-    <div className="animate-in fade-in fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm duration-200" onClick={onClose}>
+    <div
+      className="animate-in fade-in fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm duration-200"
+      onClick={onClose}
+    >
       <div
         ref={panelRef}
         role="dialog"
