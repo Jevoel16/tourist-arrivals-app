@@ -31,7 +31,7 @@ export function DataTable<R extends object>({
   maxHeight = "max-h-96",
   dense,
   rowClassName,
-  empty = "Nothing to show.",
+  empty = "Nothing here yet.",
   className,
 }: DataTableProps<R>) {
   if (rows.length === 0) {

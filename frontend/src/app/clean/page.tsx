@@ -49,7 +49,7 @@ export default function CleanPage() {
                 caption="Duplicate date rows"
                 maxHeight="max-h-80"
                 dense
-                empty="No duplicate dates found."
+                empty="No duplicate dates. Each month shows up once."
                 columns={[
                   { key: "date", label: "Date" },
                   { key: "status", label: "Status", render: (v) => <StatusBadge value={v} /> },
@@ -67,7 +67,7 @@ export default function CleanPage() {
                 caption="Imputed values"
                 maxHeight="max-h-80"
                 dense
-                empty="No missing values were imputed."
+                empty="No gaps to fill. Every month has a reading."
               />
               <Alert tone="info">Missing values take the value from the same month in the previous year.</Alert>
             </CardBody>
@@ -81,7 +81,7 @@ export default function CleanPage() {
                 caption="Arrivals flagged as outliers"
                 maxHeight="max-h-80"
                 dense
-                empty="No outliers found."
+                empty="No outliers. Every month sits inside the IQR fences."
                 columns={[
                   { key: "date", label: "Date" },
                   { key: "arrivals", label: "Arrivals", align: "right" },

@@ -172,7 +172,9 @@ export default function ForecastPage() {
                 <div className="mt-3 min-h-[4.5rem]" aria-live="polite">
                   {prediction ? (
                     <div className="animate-in fade-in zoom-in-95 duration-300">
-                      <p className="text-4xl font-bold tabular-nums tracking-tight text-foreground">{formatInt(prediction.value)}</p>
+                      <p className="text-4xl font-bold">
+                        <span className="board">{formatInt(prediction.value)}</span>
+                      </p>
                       <p className="mt-1 text-sm text-muted-foreground">
                         predicted tourist arrivals{prediction.edited ? " (with your edits)" : ""}
                       </p>

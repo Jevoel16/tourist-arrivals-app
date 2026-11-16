@@ -97,7 +97,7 @@ export function StagePage({
             <Lock className="size-5" aria-hidden />
           </span>
           <div>
-            <h2 className="font-semibold text-foreground">This stage is locked</h2>
+            <h2 className="font-semibold text-foreground">Not cleared for landing yet</h2>
             <p className="mt-1 text-sm text-muted-foreground">
               Complete <strong className="text-foreground">{prev.name}</strong> first. Stages run in order so every model uses up-to-date
               data.

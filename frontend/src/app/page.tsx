@@ -64,10 +64,10 @@ function StageTile({ stage, state, updatedAt }: { stage: Stage; state: TileState
   const interactive = state !== "locked" && state !== "checking";
 
   const caption = {
-    done: `Done${updatedAt ? ` · ${timeAgo(updatedAt)}` : ""}`,
-    next: "Up next",
+    done: `Landed${updatedAt ? ` · ${timeAgo(updatedAt)}` : ""}`,
+    next: "Now boarding",
     ready: "Ready",
-    locked: prev ? `Complete ${prev.name} first` : "Locked",
+    locked: prev ? `Waiting on ${prev.name}` : "Locked",
     checking: "Checking…",
   }[state];
 
@@ -86,7 +86,7 @@ function StageTile({ stage, state, updatedAt }: { stage: Stage; state: TileState
       </span>
       <span className="min-w-0 flex-1 lg:flex-none">
         <span className="flex items-center gap-2 lg:justify-center">
-          <span className="text-xs font-semibold tabular-nums text-muted-foreground">{String(stage.step).padStart(2, "0")}</span>
+          <span className="board text-xs font-semibold">{String(stage.step).padStart(2, "0")}</span>
           <span className={cn("font-semibold", state === "locked" ? "text-muted-foreground" : "text-foreground")}>{stage.name}</span>
         </span>
         <span
