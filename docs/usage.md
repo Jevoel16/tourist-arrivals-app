@@ -8,7 +8,7 @@ Start the backend from inside `backend/`, since its imports are relative to that
 
 ```bash
 cd backend
-uvicorn main:app --reload --port 8000
+uvicorn main:app --reload --port 8010
 ```
 
 In a second terminal, start the frontend:
@@ -18,7 +18,7 @@ cd frontend
 npm run dev
 ```
 
-Open `http://localhost:3000` and click **Start with Dataset**.
+Open `http://localhost:3010` and click **Start with Dataset**.
 
 1. **Dataset:** click *Load dataset* to see row and column counts, the gap check, a preview, missing values and the data dictionary.
 2. **Clean:** tick *Impute missing values* and click *Run cleaning*. Feature selection needs complete data.
@@ -39,7 +39,7 @@ To call the API directly, see [api.md](api.md).
 streamlit run Home.py
 ```
 
-Open `http://localhost:8501`. On **Home**, click **Continue: Dataset**, then work through the pages in the sidebar:
+Open `http://localhost:8510`. On **Home**, click **Continue: Dataset**, then work through the pages in the sidebar:
 
 1. **Dataset** loads the CSV automatically and shows the row count, date range, gaps, a preview and the arrivals chart.
 2. **Clean:** tick *Impute missing values* and click **Run cleaning**.
@@ -56,8 +56,8 @@ State is per browser session, so reloading the page starts a fresh session.
 
 | File | Variable | Default | Purpose |
 |---|---|---|---|
-| `frontend/.env.local` (from `.env.example`) | `NEXT_PUBLIC_API_URL` | `http://localhost:8000/api` | Base URL of the FastAPI backend |
-| `backend` shell environment (see `.env.example`) | `ALLOWED_ORIGINS` | `http://localhost:3000` | Comma-separated CORS origins |
+| `frontend/.env.local` (from `.env.example`) | `NEXT_PUBLIC_API_URL` | `http://localhost:8010/api` | Base URL of the FastAPI backend |
+| `backend` shell environment (see `.env.example`) | `ALLOWED_ORIGINS` | `http://localhost:3010` | Comma-separated CORS origins |
 | `backend` shell environment | `LOG_LEVEL` | `INFO` | Python logging level |
 
 The backend reads variables from the process environment and doesn't load `.env` files itself. The Streamlit theme lives in `.streamlit/config.toml`.

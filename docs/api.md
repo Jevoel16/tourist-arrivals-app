@@ -1,6 +1,6 @@
 # API reference
 
-The FastAPI backend serves every route under `/api`. Interactive docs, generated from the Pydantic models, are at `http://localhost:8000/docs` while the backend is running.
+The FastAPI backend serves every route under `/api`. Interactive docs, generated from the Pydantic models, are at `http://localhost:8010/docs` while the backend is running.
 
 Each stage saves its results under `backend/store/`. Saving a stage clears every stage after it. Calling a stage before its prerequisite returns `400` with `{detail, stage}`, where `stage` names the stage you need to run first. Unexpected errors are logged and returned as a readable `500` with CORS headers.
 
@@ -26,13 +26,13 @@ Each stage saves its results under `backend/store/`. Saving a stage clears every
 Check which stages are done:
 
 ```bash
-curl http://localhost:8000/api/status/details
+curl http://localhost:8010/api/status/details
 ```
 
 Run the whole pipeline from the command line:
 
 ```bash
-B=http://localhost:8000/api
+B=http://localhost:8010/api
 curl $B/dataset
 curl -X POST $B/clean -H "Content-Type: application/json" -d '{"impute_nulls": true}'
 curl -X POST $B/features -H "Content-Type: application/json" -d '{}'
@@ -45,11 +45,11 @@ curl $B/explain
 Validation errors return `422`, for example a train ratio outside 0.5–0.95:
 
 ```bash
-curl -X POST http://localhost:8000/api/prepare -H "Content-Type: application/json" -d '{"train_ratio": 2}'
+curl -X POST http://localhost:8010/api/prepare -H "Content-Type: application/json" -d '{"train_ratio": 2}'
 ```
 
 Start over from a given stage:
 
 ```bash
-curl -X DELETE http://localhost:8000/api/reset/clean
+curl -X DELETE http://localhost:8010/api/reset/clean
 ```

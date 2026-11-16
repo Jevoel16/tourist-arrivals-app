@@ -112,8 +112,8 @@ Needs Python 3.10+, Node.js 20+ and about 2 GB of disk space for TensorFlow.
 ```bash
 git clone https://github.com/Jevoel16/tourist-arrivals-app.git && cd tourist-arrivals-app
 pip install -r backend/requirements.txt && npm --prefix frontend install
-cd backend && uvicorn main:app --port 8000   # terminal 1
-cd frontend && npm run dev                   # terminal 2, then open http://localhost:3000
+cd backend && uvicorn main:app --port 8010   # terminal 1
+cd frontend && npm run dev                   # terminal 2, then open http://localhost:3010
 ```
 
 For the Streamlit baseline, run `pip install -r requirements.txt` and `streamlit run Home.py` from the repository root. A virtual environment (`python -m venv .venv`) is recommended for both.
@@ -131,8 +131,8 @@ Both apps work with no configuration. To change the API URL or CORS origins, cop
 
 | File | Variable | Default | Purpose |
 |---|---|---|---|
-| `frontend/.env.local` | `NEXT_PUBLIC_API_URL` | `http://localhost:8000/api` | Base URL of the FastAPI backend |
-| `backend` shell environment | `ALLOWED_ORIGINS` | `http://localhost:3000` | Comma-separated CORS origins |
+| `frontend/.env.local` | `NEXT_PUBLIC_API_URL` | `http://localhost:8010/api` | Base URL of the FastAPI backend |
+| `backend` shell environment | `ALLOWED_ORIGINS` | `http://localhost:3010` | Comma-separated CORS origins |
 | `backend` shell environment | `LOG_LEVEL` | `INFO` | Python logging level |
 
 The backend reads these from the process environment and doesn't load `.env` files itself.
@@ -145,7 +145,7 @@ The backend reads these from the process environment and doesn't load `.env` fil
 
 ## Usage
 
-1. Open `http://localhost:3000` and click **Start with Dataset**.
+1. Open `http://localhost:3010` and click **Start with Dataset**.
 2. On each stage, click its one primary button (*Load dataset*, *Run cleaning*, *Train & tune*, and so on).
 3. Use the header's **Next** button to move on once a stage is done.
 4. On **Forecast**, edit the grid and click **Forecast next month**.
@@ -178,11 +178,11 @@ tourist-arrivals-app/
 
 | Where | Command | What it does |
 |---|---|---|
-| `frontend/` | `npm run dev` | Dev server on port 3000 |
+| `frontend/` | `npm run dev` | Dev server on port 3010 |
 | `frontend/` | `npm run build` | Production build |
 | `frontend/` | `npm run lint` | ESLint |
-| `backend/` | `uvicorn main:app --reload --port 8000` | API with auto-reload |
-| root | `streamlit run Home.py` | Streamlit baseline on port 8501 |
+| `backend/` | `uvicorn main:app --reload --port 8010` | API with auto-reload |
+| root | `streamlit run Home.py` | Streamlit baseline on port 8510 |
 
 </details>
 

@@ -202,7 +202,7 @@ export default function Home() {
           }
         >
           The backend at <code className="font-mono text-xs">{API_URL}</code> isn&apos;t responding. Start it with{" "}
-          <code className="font-mono text-xs">cd backend &amp;&amp; uvicorn main:app --reload --port 8000</code>.
+          <code className="font-mono text-xs">cd backend &amp;&amp; uvicorn main:app --reload --port 8010</code>.
         </Alert>
       )}
 
