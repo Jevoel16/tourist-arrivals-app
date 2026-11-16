@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /* ------------------------------------------------------------------ */
 /* Design tokens: every component reads these instead of raw palette  */
@@ -35,7 +35,7 @@
   --shadow-glow: 0 0 0 1px rgb(5 150 105 / 0.15), 0 8px 24px -8px rgb(5 150 105 / 0.35);
 }
 
-.dark {
+[data-theme="dark"] {
   --background: #0a0f1a;
   --foreground: #e2e8f0;
   --surface: #111827;

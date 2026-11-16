@@ -3,14 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, Check, Home, Lock, PlaneLanding, WifiOff } from "lucide-react";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { ThemePicker } from "@/components/ThemePicker";
 import { usePipelineStatus } from "@/components/PipelineStatusProvider";
 import { buttonClasses } from "@/components/ui/Button";
 import { STAGE_BY_ID, STAGES, isUnlocked, stageForPath } from "@/lib/stages";
 import { timeAgo } from "@/lib/format";
 import { cn } from "@/lib/cn";
 
-/** Sticky header: brand, pipeline stepper, API status, theme toggle and "next stage". */
+/** Sticky header: brand, pipeline stepper, API status, theme picker and "next stage". */
 export function AppHeader() {
   const pathname = usePathname();
   const { status, details, online, loading } = usePipelineStatus();
@@ -20,7 +20,7 @@ export function AppHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-3 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-4 py-2 sm:h-16 sm:flex-nowrap sm:gap-3 sm:px-6 sm:py-0 lg:px-8">
         <Link href="/" className="group flex shrink-0 items-center gap-2 rounded-lg" aria-label="Pipeline overview">
           <span className="grid size-9 place-items-center rounded-xl bg-primary text-primary-foreground shadow-glow transition-transform group-hover:-rotate-6">
             {current ? <Home className="size-4" aria-hidden /> : <PlaneLanding className="size-4" aria-hidden />}
@@ -28,7 +28,10 @@ export function AppHeader() {
           <span className="hidden font-semibold tracking-tight text-foreground lg:inline">Arrivals Lab</span>
         </Link>
 
-        <nav aria-label="Pipeline stages" className="flex min-w-0 flex-1 justify-center">
+        <nav
+          aria-label="Pipeline stages"
+          className="order-last flex min-w-0 basis-full justify-center sm:order-none sm:flex-1 sm:basis-auto"
+        >
           <ol className="flex items-center gap-0.5 sm:gap-1.5">
             {STAGES.map((stage, i) => {
               const done = Boolean(status[stage.id]);
@@ -81,7 +84,7 @@ export function AppHeader() {
           </ol>
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="ml-auto flex shrink-0 items-center gap-2 sm:ml-0">
           {!online && (
             <span
               className="hidden items-center gap-1.5 rounded-full border border-danger/30 bg-danger/10 px-2.5 py-1 text-xs font-medium text-danger sm:inline-flex"
@@ -90,7 +93,7 @@ export function AppHeader() {
               <WifiOff className="size-3.5" aria-hidden /> API offline
             </span>
           )}
-          <ThemeToggle />
+          <ThemePicker />
           {current &&
             (canAdvance ? (
               <Link
