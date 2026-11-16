@@ -77,7 +77,7 @@ Both follow the same eight stages: **Dataset → Clean → Features → Prepare 
 | Layer | Tools |
 |---|---|
 | Frontend | Next.js 16.3.5, React 19.2.8, TypeScript 5.9.3, Tailwind CSS 4.3.3, Recharts 3.10.1, framer-motion 13.4.0 |
-| Backend | FastAPI 0.141.1, Pydantic 2.13.5, Uvicorn 0.53.0, Python 3.13 |
+| Backend | FastAPI 0.163.1, Pydantic 2.14.3, Uvicorn 0.53.0, Python 3.13 |
 | ML | TensorFlow / Keras 2.21.0, scikit-learn 1.9.1, SHAP 0.52.0, statsmodels 0.15.0, pandas 3.0.6 |
 | Baseline UI | Streamlit 1.64.0, Altair 6.3.0 |
 | Tooling | Node.js 26.13.1, ESLint 9, Prettier 3.10.1, node:test |
