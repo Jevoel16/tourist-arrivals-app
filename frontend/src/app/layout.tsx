@@ -49,22 +49,14 @@ export default function RootLayout({
             <main id="main" className="relative w-full flex-1 overflow-x-clip">
               <TransitionWrapper>{children}</TransitionWrapper>
             </main>
-            <footer className="border-t border-border py-5 text-center text-xs text-muted-foreground">
+            <footer className="site-footer">
               <p>
-                Based on Tourist Arrivals Forecasting Lab by{" "}
-                <a
-                  href="https://github.com/Jevoel16"
-                  className="font-medium text-foreground underline-offset-4 hover:underline"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Sprucetrap
-                </a>
-                <span className="mx-2" aria-hidden>
-                  ·
-                </span>
-                Press <kbd className="rounded border border-border bg-surface px-1.5 py-0.5 font-mono text-[10px]">Esc</kbd> on a stage to
-                return to the overview
+                Built by <a href="https://github.com/Jevoel16">Sprucetrap</a>. Based on Tourist Arrivals Forecasting Lab by Sprucetrap,
+                under the{" "}
+                <a href="https://github.com/Jevoel16/tourist-arrivals-app/blob/main/LICENSE">Sprucetrap Source-Available License</a>.
+              </p>
+              <p>
+                Press <kbd>Esc</kbd> on a stage to return to the overview.
               </p>
             </footer>
           </PipelineStatusProvider>

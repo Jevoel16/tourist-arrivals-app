@@ -162,3 +162,32 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 1.25rem 1rem;
+  text-align: center;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+  text-wrap: pretty;
+}
+
+.site-footer a {
+  font-weight: 500;
+  color: var(--foreground);
+  text-underline-offset: 4px;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+.site-footer kbd {
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+  background: var(--surface);
+  padding: 0.1rem 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+}

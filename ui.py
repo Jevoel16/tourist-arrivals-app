@@ -71,7 +71,10 @@ def sidebar_progress(current: int | None = None) -> None:
         # Placeholder so refresh_progress() can redraw it once the page's work is done
         st.session_state["_progress_slot"] = st.empty()
         st.divider()
-        st.caption("Based on Tourist Arrivals Forecasting Lab by [Sprucetrap](https://github.com/Jevoel16)")
+        st.caption(
+            "Built by [Sprucetrap](https://github.com/Jevoel16). Based on Tourist Arrivals Forecasting Lab by Sprucetrap, under the "
+            "[Sprucetrap Source-Available License](https://github.com/Jevoel16/tourist-arrivals-app/blob/main/LICENSE)."
+        )
     refresh_progress()
 
 
