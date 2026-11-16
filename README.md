@@ -1,4 +1,6 @@
-<div align="center" id="top">
+<a id="top"></a>
+
+<div align="center">
 
 <img src="frontend/src/app/favicon.ico" alt="Tourist Arrivals Forecasting Lab logo" width="64" height="64" />
 
@@ -6,28 +8,18 @@
 
 **An eight-stage LSTM pipeline that forecasts monthly tourist arrivals in the Philippines, from raw CSV to explained forecast.**
 
-![version](https://img.shields.io/badge/version-0.7.4-blue?style=flat)
-[![license](https://img.shields.io/badge/license-Sprucetrap%20SAL%201.0-orange?style=flat)](LICENSE)
 [![CI](https://img.shields.io/github/actions/workflow/status/Jevoel16/tourist-arrivals-app/ci.yml?branch=main&label=CI&style=flat)](https://github.com/Jevoel16/tourist-arrivals-app/actions/workflows/ci.yml)
+![version](https://img.shields.io/badge/version-0.7.4-blue?style=flat)
 ![platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey?style=flat)
+![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat)
+
+<img src="docs/images/nextjs-overview.png" width="100%" alt="Next.js overview with all eight stages done in the snake flowchart" />
 
 </div>
 
----
-
-## Table of contents
-
-- [About](#about)
-- [Screenshots](#screenshots)
-- [Features](#features)
-- [Tech stack](#tech-stack)
-- [Getting started](#getting-started)
-- [Configuration](#configuration)
-- [Usage](#usage)
-- [More](#more)
-- [Contributing](#contributing)
-- [License](#license)
-- [Author](#author)
+<p align="center">
+  <a href="#about">About</a> · <a href="#screenshots">Screenshots</a> · <a href="#features">Features</a> · <a href="#tech-stack">Tech Stack</a> · <a href="#architecture">Architecture</a> · <a href="#getting-started">Getting Started</a> · <a href="#configuration">Configuration</a> · <a href="#usage">Usage</a> · <a href="#more">More</a>
+</p>
 
 ---
 
@@ -39,10 +31,6 @@ The repository contains the same machine learning pipeline in two forms:
 2. **The advanced extension:** a FastAPI backend (`backend/`) that runs the pipeline and saves each stage's artifacts to disk, plus a Next.js frontend (`frontend/`) that drives it.
 
 Both follow the same eight stages: **Dataset → Clean → Features → Prepare → Train → Evaluate → Explain → Forecast**.
-
-<p align="right"><a href="#top">back to top ↑</a></p>
-
----
 
 ## Screenshots
 
@@ -74,25 +62,17 @@ Both follow the same eight stages: **Dataset → Clean → Features → Prepare 
 
 </details>
 
-<p align="right"><a href="#top">back to top ↑</a></p>
-
----
-
 ## Features
 
 - Eight ordered stages, from raw CSV to an explained forecast; re-running a stage clears everything after it.
-- Pipeline overview with a progress flowchart and a sticky stepper that always shows the next step.
+- Pipeline overview styled like an arrivals board, with a sticky stepper that always shows the next step.
 - Grid-searched LSTM, scored against naive and seasonal-naive baselines.
 - SHAP explanations of which features drove the model.
 - What-if forecast editor: change the last 12 months and predict next month.
-- Matching light and dark themes, labelled charts and keyboard-friendly, accessible UI.
+- System, light and dark themes, labelled charts and a keyboard-friendly UI.
 - Results saved on the server, so a reload never loses work.
 
-<p align="right"><a href="#top">back to top ↑</a></p>
-
----
-
-## Tech stack
+## Tech Stack
 
 | Layer | Tools |
 |---|---|
@@ -100,14 +80,22 @@ Both follow the same eight stages: **Dataset → Clean → Features → Prepare 
 | Backend | FastAPI 0.141.1, Pydantic 2.13.5, Uvicorn 0.53.0, Python 3.13 |
 | ML | TensorFlow / Keras 2.21.0, scikit-learn 1.9.1, SHAP 0.52.0, statsmodels 0.15.0, pandas 3.0.6 |
 | Baseline UI | Streamlit 1.64.0, Altair 6.3.0 |
+| Tooling | Node.js 26.13.1, ESLint 9, Prettier 3.10.1, node:test |
 
-<p align="right"><a href="#top">back to top ↑</a></p>
+## Architecture
 
----
+```mermaid
+flowchart LR
+  Browser --> Next[Next.js :3010] --> API[FastAPI :8010] --> Services[Stage services] --> Store[(backend/store files)]
+  Browser --> Streamlit[Streamlit :8510] --> CSV[(data/tourist_arrivals.csv)]
+  Services --> Data[(backend/data CSV)]
+```
 
-## Getting started
+The Next.js app keeps no pipeline state of its own: each stage calls the API, and the header polls `/api/status`. Saving a stage clears every stage after it. The Streamlit baseline runs the same pipeline in one process, with state in the session.
 
-Needs Python 3.10+, Node.js 20+ and about 2 GB of disk space for TensorFlow.
+## Getting Started
+
+Needs Python 3.10+, Node.js 26 and about 2 GB of disk space for TensorFlow.
 
 ```bash
 git clone https://github.com/Jevoel16/tourist-arrivals-app.git && cd tourist-arrivals-app
@@ -116,15 +104,11 @@ cd backend && uvicorn main:app --port 8010   # terminal 1
 cd frontend && npm run dev                   # terminal 2, then open http://localhost:3010
 ```
 
-For the Streamlit baseline, run `pip install -r requirements.txt` and `streamlit run Home.py` from the repository root. A virtual environment (`python -m venv .venv`) is recommended for both.
-
-<p align="right"><a href="#top">back to top ↑</a></p>
-
----
+For the Streamlit baseline, run `pip install -r requirements.txt` and `streamlit run Home.py` from the repository root (port 8510). A virtual environment (`python -m venv .venv`) is recommended for both.
 
 ## Configuration
 
-Both apps work with no configuration. To change the API URL or CORS origins, copy `frontend/.env.example` to `frontend/.env.local` and see `backend/.env.example`.
+Both apps work with no configuration. To change the API URL or CORS origins, see `frontend/.env.example` and `backend/.env.example`.
 
 <details>
 <summary><b>Environment variables</b></summary>
@@ -139,10 +123,6 @@ The backend reads these from the process environment and doesn't load `.env` fil
 
 </details>
 
-<p align="right"><a href="#top">back to top ↑</a></p>
-
----
-
 ## Usage
 
 1. Open `http://localhost:3010` and click **Start with Dataset**.
@@ -151,10 +131,6 @@ The backend reads these from the process environment and doesn't load `.env` fil
 4. On **Forecast**, edit the grid and click **Forecast next month**.
 
 Stage-by-stage walkthroughs for both apps are in [docs/usage.md](docs/usage.md), and the endpoints with curl examples are in [docs/api.md](docs/api.md).
-
-<p align="right"><a href="#top">back to top ↑</a></p>
-
----
 
 ## More
 
@@ -168,7 +144,7 @@ tourist-arrivals-app/
 ├── frontend/                # Next.js app
 ├── data/                    # tourist_arrivals.csv
 ├── docs/                    # usage guide, API reference, screenshots
-└── .github/workflows/       # CI
+└── .github/                 # CI, issue and PR templates
 ```
 
 </details>
@@ -181,33 +157,12 @@ tourist-arrivals-app/
 | `frontend/` | `npm run dev` | Dev server on port 3010 |
 | `frontend/` | `npm run build` | Production build |
 | `frontend/` | `npm run lint` | ESLint |
+| `frontend/` | `npm run typecheck` | TypeScript check |
+| `frontend/` | `npm test` | Unit tests with node:test |
+| `frontend/` | `npm run format` | Prettier |
 | `backend/` | `uvicorn main:app --reload --port 8010` | API with auto-reload |
 | root | `streamlit run Home.py` | Streamlit baseline on port 8510 |
 
 </details>
 
-<p align="right"><a href="#top">back to top ↑</a></p>
-
----
-
-## Contributing
-
-Use `feat/…` or `fix/…` branches and [Conventional Commits](https://www.conventionalcommits.org/) ending in the bumped version, for example `feat: add CSV export (v1.4.0)`. Before committing, run the CI checks: `npm run lint`, `npx tsc --noEmit` and `npm run build` in `frontend/`, plus `python -m py_compile` on the Python modules. Update this README with every change.
-
-<p align="right"><a href="#top">back to top ↑</a></p>
-
----
-
-## License
-
-[Sprucetrap Source-Available License 1.0](LICENSE): free for non-commercial use with visible credit.
-
-<p align="right"><a href="#top">back to top ↑</a></p>
-
----
-
-## Author
-
-**Sprucetrap** ([@Jevoel16](https://github.com/Jevoel16)). Built as a machine learning laboratory exercise.
-
-<p align="right"><a href="#top">back to top ↑</a></p>
+<p align="right"><a href="#top">Back to top</a></p>
