@@ -1,32 +1,47 @@
 # Contributing
 
-Thanks for taking a look. Issues and pull requests are welcome.
+Thanks for taking a look at Tourist Arrivals Forecasting Lab. Small fixes and ideas are welcome. For anything bigger, open an issue first so we can agree on it before you spend time on it.
+
+## Ground rules
+
+- Be kind and keep feedback about the work. The [Code of Conduct](CODE_OF_CONDUCT.md) applies everywhere in this project.
+- Report security problems privately, as described in [SECURITY.md](SECURITY.md), never in a public issue.
+
+## Reporting a bug or asking for a feature
+
+Use the issue templates on the [Issues](https://github.com/Jevoel16/tourist-arrivals-app/issues/new/choose) tab. For a bug, include the steps to reproduce it, what you expected and what happened. For anything else, email me at [sprucetrap16@gmail.com](mailto:sprucetrap16@gmail.com).
+
+## Setup
+
+Follow Getting Started in the [README](README.md#getting-started).
 
 ## Branches and commits
 
-- Branch from `main` with a prefix: `feat/short-description`, `fix/short-description`.
-- Use [Conventional Commits](https://www.conventionalcommits.org/): `feat:`, `fix:`, `docs:`, `refactor:`, `chore:`, `style:`, `perf:`, `test:`, `ci:`. Keep the subject under 72 characters, for example `feat: add CSV export`.
-- Versions follow SemVer and are bumped once per release, not per commit.
-- Update the README with every change that affects how the app looks, runs or is configured.
+- Branch from `main` as `feat/short-description` or `fix/short-description`.
+- Commits follow [Conventional Commits](https://www.conventionalcommits.org/), e.g. `feat: add CSV export` or `fix: keep the timer running after a reload`.
+- The version (SemVer) is bumped once per release with `chore: release vX.Y.Z` and a tag, not in normal commits.
 
-## Checks
+## Before you open a pull request
 
-Run the same checks as CI before you commit. In `frontend/` (Node 26, see `.nvmrc`):
+- Run the checks and make sure they pass:
 
-```bash
-npm run lint
-npm run typecheck
-npm test
-npm run format:check
-npm run build
-```
+  ```bash
+  cd frontend
+  npm run lint
+  npm run typecheck
+  npm test
+  npm run format:check
+  npm run build
+  ```
 
-From the repository root:
+- Add a test for every bug fix and every new function with logic.
+- Update the README in the same pull request if your change affects it (setup, features, screenshots, tech stack).
+- Keep the pull request to one change, and fill in the pull request template.
 
-```bash
-python -m py_compile Home.py ui.py pages/*.py backend/*.py backend/routers/*.py backend/services/*.py
-```
+## Project notes
+
+- From the repository root, also run `python -m py_compile Home.py ui.py pages/*.py backend/*.py backend/routers/*.py backend/services/*.py`.
 
 ## License
 
-By contributing you agree that your changes are covered by the [Sprucetrap Source-Available License 1.0](LICENSE).
+Tourist Arrivals Forecasting Lab uses the [Sprucetrap Source-Available License](LICENSE). By submitting a contribution, you agree to its section 6: the maintainer may use, change and relicense your contribution as part of the project.
